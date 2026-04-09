@@ -2,6 +2,7 @@
 <html>
 <head>
 <title>Stock Level Monitoring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body {
   margin: 0;
@@ -56,6 +57,40 @@ th {
   margin: 4px 2px;
   cursor: pointer;
 }
+* {
+  box-sizing: border-box;
+}
+
+#myInput {
+  background-image: url('/css/searchicon.png');
+  background-position: 10px 10px;
+  background-repeat: no-repeat;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 20px 12px 40px;
+  border: 1px solid #ddd;
+  margin-bottom: 12px;
+}
+
+#myTable {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid #ddd;
+  font-size: 18px;
+}
+
+#myTable th, #myTable td {
+  text-align: left;
+  padding: 12px;
+}
+
+#myTable tr {
+  border-bottom: 1px solid #ddd;
+}
+
+#myTable tr.header, #myTable tr:hover {
+  background-color: #f1f1f1;
+}
 </style>
 </head>
 <body>
@@ -78,7 +113,12 @@ th {
 
 <h2>Stock Level Monitoring</h2>
 
-<table style="width:100%">
+<table>
+  <td></td><input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search ID.." title="Type ID"></td>
+<td><a href="file:///C:/Users/LENOVO/Desktop/Supply_Chain%20Management/form1.html" class="button">Add</a></td>
+
+
+<table id="myTable">
   <tr>
     <th>Product ID</th>
     <th>Product Name</th>
@@ -88,6 +128,7 @@ th {
     <th>Stock Change</th>
     <th>Warehouse</th>
     <th>Status</th>
+    <th>Action </th>
     
   </tr>
   <tr>
@@ -99,6 +140,8 @@ th {
     <td>+50 kg</td>
     <td>A</td>
     <td>In Stock</td>
+    <td><a href="file:///C:/Users/LENOVO/Desktop/Supply_Chain%20Management/form4.html" class="button">Edit</a>
+    <a  class="button" onclick="alert('Your data has been deleted')">Delete</a></td>
   </tr>
   <tr>
     <td>P002</td>
@@ -109,6 +152,8 @@ th {
     <td>-20 kg</td>
     <td>B</td>
     <td>Low Stock</td>
+    <td><a href="file:///C:/Users/LENOVO/Desktop/Supply_Chain%20Management/form4.html" class="button">Edit</a>
+    <a  class="button" onclick="alert('Your data has been deleted')">Delete</a></td>
   </tr>
   <tr>
     <td>P003</td>
@@ -119,13 +164,32 @@ th {
     <td>-100 kg</td>
     <td>A</td>
     <td>Out of Stock</td>
+    <td><a href="file:///C:/Users/LENOVO/Desktop/Supply_Chain%20Management/form4.html" class="button">Edit</a>
+    <a  class="button" onclick="alert('Your data has been deleted')">Delete</a></td>
     
   </tr>
 </table>
 
-<a href="file:///C:/Users/LENOVO/Desktop/Supply_Chain%20Management/form4.html" class="button">Edit</a>
-
-  <a  class="button" onclick="alert('Your data has been deleted')">Delete</a>
+<script>
+function myFunction() {
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("myInput");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("myTable");
+  tr = table.getElementsByTagName("tr");
+  for (i = 0; i < tr.length; i++) {
+    td = tr[i].getElementsByTagName("td")[0];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1) {
+        tr[i].style.display = "";
+      } else {
+        tr[i].style.display = "none";
+      }
+    }       
+  }
+}
+</script>
 
 </body>
 </html>
